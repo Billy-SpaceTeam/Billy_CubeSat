@@ -35,7 +35,9 @@ extern "C" {
 extern ADC_HandleTypeDef hadc;
 
 /* USER CODE BEGIN Private defines */
-
+#define NB_CANAUX 4
+extern uint16_t adc_buf[NB_CANAUX];
+extern volatile uint8_t adc_ready;
 /* USER CODE END Private defines */
 
 void MX_ADC_Init(void);
