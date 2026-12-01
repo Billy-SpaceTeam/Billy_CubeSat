@@ -102,7 +102,8 @@ int main(void)
   while (1)
   {
     if(adc_ready){
-      printf("%i ADC 1 %i ADC 2 %i ADC 3 %i ADC 4\r\n", adc_buf[0], adc_buf[1], adc_buf[2], adc_buf[4]); // Retour à la ligne important
+       adc_ready = 0;
+      printf("%i ADC 1 %i ADC 2 %i ADC 3 %i ADC 4\r\n", adc_buf[0], adc_buf[1], adc_buf[2], adc_buf[3]); // Retour à la ligne important
     }
     /* USER CODE END WHILE */
 
