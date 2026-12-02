@@ -27,6 +27,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include <stdio.h>
+#include "graphe.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -93,7 +94,9 @@ int main(void)
   MX_I2C1_Init();
   MX_ADC_Init();
   MX_TIM3_Init();
+  MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
+  HAL_ADCEx_Calibration_Start(&hadc, ADC_SINGLE_ENDED);
   HAL_TIM_Base_Start_IT(&htim3);
   /* USER CODE END 2 */
 
@@ -101,6 +104,7 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+    lire_entrees(&g_entrees);
     if(adc_ready){
        adc_ready = 0;
       printf("%i ADC 1 %i ADC 2 %i ADC 3 %i ADC 4\r\n", adc_buf[0], adc_buf[1], adc_buf[2], adc_buf[3]); // Retour à la ligne important

@@ -28,7 +28,7 @@ extern "C" {
 
 /* Includes ------------------------------------------------------------------*/
 #include "stm32l0xx_hal.h"
-#include "mpu6050.h"
+
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
@@ -67,10 +67,28 @@ void Error_Handler(void);
 #define USART_RX_GPIO_Port GPIOA
 #define LD2_Pin GPIO_PIN_5
 #define LD2_GPIO_Port GPIOA
+#define PWM_Driver_Z_Pin GPIO_PIN_10
+#define PWM_Driver_Z_GPIO_Port GPIOB
+#define Dir_Driver_Z_Pin GPIO_PIN_7
+#define Dir_Driver_Z_GPIO_Port GPIOC
+#define Driver_Z_CallBack_Pin GPIO_PIN_8
+#define Driver_Z_CallBack_GPIO_Port GPIOC
+#define Driver_Y_CallBack_Pin GPIO_PIN_9
+#define Driver_Y_CallBack_GPIO_Port GPIOC
+#define Driver_X_CallBack_Pin GPIO_PIN_8
+#define Driver_X_CallBack_GPIO_Port GPIOA
+#define Dir_Driver_Y_Pin GPIO_PIN_11
+#define Dir_Driver_Y_GPIO_Port GPIOA
+#define Dir_Driver_X_Pin GPIO_PIN_12
+#define Dir_Driver_X_GPIO_Port GPIOA
 #define TMS_Pin GPIO_PIN_13
 #define TMS_GPIO_Port GPIOA
 #define TCK_Pin GPIO_PIN_14
 #define TCK_GPIO_Port GPIOA
+#define PWM_Driver_X_Pin GPIO_PIN_15
+#define PWM_Driver_X_GPIO_Port GPIOA
+#define PWM_Driver_Y_Pin GPIO_PIN_3
+#define PWM_Driver_Y_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
 
