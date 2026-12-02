@@ -51,10 +51,11 @@ void MX_GPIO_Init(void)
   __HAL_RCC_GPIOB_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOA, LD2_Pin|Dir_Driver_Y_Pin|Dir_Driver_X_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOC, State_LED0_Pin|State_LED1_Pin|State_LED2_Pin|Ctrl_Photodiode_Pin
+                          |Dir_Driver_Z_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(Dir_Driver_Z_GPIO_Port, Dir_Driver_Z_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOA, Dir_Driver_Y_Pin|Dir_Driver_X_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin : B1_Pin */
   GPIO_InitStruct.Pin = B1_Pin;
@@ -62,31 +63,39 @@ void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(B1_GPIO_Port, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : LD2_Pin Dir_Driver_Y_Pin Dir_Driver_X_Pin */
-  GPIO_InitStruct.Pin = LD2_Pin|Dir_Driver_Y_Pin|Dir_Driver_X_Pin;
+  /*Configure GPIO pins : State_LED0_Pin State_LED1_Pin State_LED2_Pin Ctrl_Photodiode_Pin
+                           Dir_Driver_Z_Pin */
+  GPIO_InitStruct.Pin = State_LED0_Pin|State_LED1_Pin|State_LED2_Pin|Ctrl_Photodiode_Pin
+                          |Dir_Driver_Z_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+  HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
 
-  /*Configure GPIO pin : Dir_Driver_Z_Pin */
-  GPIO_InitStruct.Pin = Dir_Driver_Z_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(Dir_Driver_Z_GPIO_Port, &GPIO_InitStruct);
-
-  /*Configure GPIO pins : Driver_Z_CallBack_Pin Driver_Y_CallBack_Pin */
-  GPIO_InitStruct.Pin = Driver_Z_CallBack_Pin|Driver_Y_CallBack_Pin;
+  /*Configure GPIO pins : BP_0_Pin BP_1_Pin */
+  GPIO_InitStruct.Pin = BP_0_Pin|BP_1_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
-  HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
+  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
   /*Configure GPIO pin : Driver_X_CallBack_Pin */
   GPIO_InitStruct.Pin = Driver_X_CallBack_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(Driver_X_CallBack_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : Dir_Driver_Y_Pin Dir_Driver_X_Pin */
+  GPIO_InitStruct.Pin = Dir_Driver_Y_Pin|Dir_Driver_X_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : Driver_Y_CallBack_Pin Driver_Z_CallBack_Pin */
+  GPIO_InitStruct.Pin = Driver_Y_CallBack_Pin|Driver_Z_CallBack_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
 
 }
 

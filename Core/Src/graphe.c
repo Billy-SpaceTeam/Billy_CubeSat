@@ -36,11 +36,11 @@ void etat_suivant(TEtat *p_etat, TEntrees *p_entrees){
 void piloter_sorties(TEtat *p_etat){
 	switch (*p_etat){
 	case Survie :
-		HAL_GPIO_WritePin(LD2_GPIO_Port, LD2_Pin, 1);
+
 		break;
 
 	case Mission :
-		 HAL_GPIO_WritePin(LD2_GPIO_Port, LD2_Pin, 0);
+
 		 break;
 	case Manuel :
 	case Detumbling :
