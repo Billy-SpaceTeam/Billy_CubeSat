@@ -36,7 +36,7 @@
 
 #define RAD_TO_DEG 57.295779513082320876798154814105
 
-#define WHO_AM_I_REG 0x75
+#define WHO_AM_I_REG 0x75 //bonne adresse
 #define PWR_MGMT_1_REG 0x6B
 #define SMPLRT_DIV_REG 0x19
 #define ACCEL_CONFIG_REG 0x1C
