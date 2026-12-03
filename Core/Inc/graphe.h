@@ -10,9 +10,10 @@
 #include <stdbool.h>
 #include "adc.h"
 #include "gpio.h"
+#define BATTERY 50;
 
 typedef enum {
-	Nominal, Mission, Manuel, Survie, Detumbling
+	Nominal, Mission, Manuel, Survie, Detumbling, ATT_Manuel, ATT_Nominal,
 }TEtat;
 typedef struct {
 	uint16_t adc_buf[NB_CANAUX];
@@ -29,4 +30,6 @@ void lire_entrees(TEntrees *p_entrees);
 void etat_suivant(TEtat *p_etat,
              TEntrees *p_entrees);
 void piloter_sorties(TEtat *p_etat);
+bool Get_BP0(void);
+uint8_t Get_Battery_Charge(void);
 #endif /* INC_GRAPHE_H_ */

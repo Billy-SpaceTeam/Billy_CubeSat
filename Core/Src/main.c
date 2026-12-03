@@ -101,7 +101,7 @@ int main(void)
   HAL_ADCEx_Calibration_Start(&hadc, ADC_SINGLE_ENDED);
   HAL_TIM_Base_Start_IT(&htim3);
   MPU6050_Init(&hi2c1);
-  HAL_Delay(100);
+
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -109,14 +109,16 @@ int main(void)
   while (1)
   {
     lire_entrees(&g_entrees);
+    etat_suivant(&g_state, &g_entrees);
     MPU6050_Read_All(&hi2c1, &MPU6050);
-    printf("MPU Ax %.2f Ay %.2f Az %.2f | Gx %.2f Gy %.2f Gz %.2f | Temp %.2f C\r\n",
-           MPU6050.Ax, MPU6050.Ay, MPU6050.Az, MPU6050.Gx, MPU6050.Gy, MPU6050.Gz, MPU6050.Temperature);
+    piloter_sorties(&g_state);
+    //printf("MPU Ax %.2f Ay %.2f Az %.2f | Gx %.2f Gy %.2f Gz %.2f | Temp %.2f C\r\n",
+       //    MPU6050.Ax, MPU6050.Ay, MPU6050.Az, MPU6050.Gx, MPU6050.Gy, MPU6050.Gz, MPU6050.Temperature);
     if(adc_ready){
        adc_ready = 0;
-      //printf("%i ADC 1 %i ADC 2 %i ADC 3 %i ADC 4\r\n", adc_buf[0], adc_buf[1], adc_buf[2], adc_buf[3]); // Retour à la ligne important
+      printf("%i ADC 1 %i ADC 2 %i ADC 3 %i ADC 4\r\n", adc_buf[0], adc_buf[1], adc_buf[2], adc_buf[3]); // Retour à la ligne important
     }
-    HAL_Delay(300);
+    
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
