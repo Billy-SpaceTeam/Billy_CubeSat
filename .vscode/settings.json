@@ -1,6 +1,12 @@
 {
-    "cmake.cmakePath": "cube-cmake",
-    "cmake.configureArgs": [
-        "-DCMAKE_COMMAND=cube-cmake"
-    ]
+    {
+        "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+        "cmake.generator": "Ninja",
+        "cmake.configureOnOpen": true,
+        "files.associations": {
+          "*.h": "c",
+          "*.c": "c"
+        },
+        "editor.formatOnSave": true
+      }
 }

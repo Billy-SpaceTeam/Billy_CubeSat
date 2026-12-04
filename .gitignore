@@ -1,6 +1,29 @@
-build
-mx.scratch
-!.settings
+# Visual Studio Code
+#.vscode/
 
-/.vscode
+# CLion
+.idea/
+cmake-build-*/
 
+# STM32CubeMX
+.settings/
+*.ioc
+
+# Build artifacts
+build/
+*.elf
+*.bin
+*.hex
+*.map
+*.o
+*.d
+*.a
+*.log
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+*.cmake
+build.ninja
+.ninja_deps
+.ninja_log
