@@ -5,6 +5,7 @@
  *      Author: perrijer
  */
 #include "graphe.h"
+#include "adc.h"
 
 TEtat g_state;
 TEntrees g_entrees;
@@ -39,40 +40,42 @@ void etat_suivant(TEtat *p_etat, TEntrees *p_entrees)
 			*p_etat = Mission;
 			break;
 		}
+		break;
 	case ATT_Manuel:
 		if (!p_entrees->BP_0)
 		{
 			*p_etat = Manuel;
-			break;
 		}
+		break;
 	case Manuel:
 		if (p_entrees->BP_0)
 		{
 			*p_etat = ATT_Nominal;
-			break;
 		}
+		break;
 	case ATT_Nominal:
 		if (!p_entrees->BP_0)
 		{
-			*p_etat = ATT_Nominal;
-			break;
+			*p_etat = Nominal;
 		}
+		break;
 	case Mission:
-		if ((p_entrees->request) == 0)
+		/*if ((p_entrees->request) == 0)
 		{
 			*p_etat = Nominal;
 			break;
-		}
+		}*/
 		if (p_entrees->adc_buf[1] < 1000)
 		{
 			*p_etat = Nominal;
 			break;
 		}
-		if (p_entrees->battery_charge < 15)
+		break;
+		/*if (p_entrees->battery_charge < 15)
 		{
 			*p_etat = Survie;
 			break;
-		}
+		}*/
 	case Survie:
 		if (p_entrees->battery_charge > 40)
 		{
@@ -84,6 +87,7 @@ void etat_suivant(TEtat *p_etat, TEntrees *p_entrees)
 			*p_etat = Mission;
 			break;
 		}
+		break;
 	case Detumbling:
 	}
 }
@@ -92,6 +96,7 @@ void piloter_sorties(TEtat *p_etat)
 	switch (*p_etat)
 	{
 	case Nominal:
+	case ATT_Nominal:
 		HAL_GPIO_WritePin(GPIOC, State_LED0_Pin, 0);
 		HAL_GPIO_WritePin(GPIOC, State_LED1_Pin, 1);
 		HAL_GPIO_WritePin(GPIOC, State_LED2_Pin, 0);
@@ -103,7 +108,6 @@ void piloter_sorties(TEtat *p_etat)
 		break;
 	case Survie:
 	case ATT_Manuel:
-	case ATT_Nominal:
 	case Manuel:
 	case Detumbling:
 		break;
@@ -111,7 +115,7 @@ void piloter_sorties(TEtat *p_etat)
 }
 bool Get_BP0(void)
 {
-	return HAL_GPIO_ReadPin(GPIOB, BP_0_Pin);
+	return !HAL_GPIO_ReadPin(GPIOB, BP_0_Pin);
 }
 uint8_t Get_Battery_Charge(void)
 {

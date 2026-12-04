@@ -13,10 +13,10 @@
 #define BATTERY 50;
 
 typedef enum {
-	Nominal, Mission, Manuel, Survie, Detumbling, ATT_Manuel, ATT_Nominal,
+	Nominal, Mission, Manuel, Survie, Detumbling, ATT_Manuel, ATT_Nominal 
 }TEtat;
 typedef struct {
-	uint16_t adc_buf[NB_CANAUX];
+	volatile uint16_t adc_buf[NB_CANAUX];
 	uint8_t battery_charge;
 	bool BP_0;
 	uint16_t request;

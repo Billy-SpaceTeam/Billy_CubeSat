@@ -72,12 +72,6 @@ void MX_GPIO_Init(void)
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : BP_0_Pin BP_1_Pin */
-  GPIO_InitStruct.Pin = BP_0_Pin|BP_1_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
-
   /*Configure GPIO pin : Driver_X_CallBack_Pin */
   GPIO_InitStruct.Pin = Driver_X_CallBack_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
@@ -96,6 +90,18 @@ void MX_GPIO_Init(void)
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : BP_0_Pin */
+  GPIO_InitStruct.Pin = BP_0_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_PULLUP;
+  HAL_GPIO_Init(BP_0_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : BP_1_Pin */
+  GPIO_InitStruct.Pin = BP_1_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  HAL_GPIO_Init(BP_1_GPIO_Port, &GPIO_InitStruct);
 
 }
 

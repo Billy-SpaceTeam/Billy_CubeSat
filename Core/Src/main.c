@@ -1,20 +1,20 @@
 /* USER CODE BEGIN Header */
 /**
-  ******************************************************************************
-  * @file           : main.c
-  * @brief          : Main program body
-  ******************************************************************************
-  * @attention
-  *
-  * Copyright (c) 2026 STMicroelectronics.
-  * All rights reserved.
-  *
-  * This software is licensed under terms that can be found in the LICENSE file
-  * in the root directory of this software component.
-  * If no LICENSE file comes with this software, it is provided AS-IS.
-  *
-  ******************************************************************************
-  */
+ ******************************************************************************
+ * @file           : main.c
+ * @brief          : Main program body
+ ******************************************************************************
+ * @attention
+ *
+ * Copyright (c) 2026 STMicroelectronics.
+ * All rights reserved.
+ *
+ * This software is licensed under terms that can be found in the LICENSE file
+ * in the root directory of this software component.
+ * If no LICENSE file comes with this software, it is provided AS-IS.
+ *
+ ******************************************************************************
+ */
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
@@ -108,17 +108,18 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-    lire_entrees(&g_entrees);
-    etat_suivant(&g_state, &g_entrees);
-    MPU6050_Read_All(&hi2c1, &MPU6050);
-    piloter_sorties(&g_state);
-    //printf("MPU Ax %.2f Ay %.2f Az %.2f | Gx %.2f Gy %.2f Gz %.2f | Temp %.2f C\r\n",
-       //    MPU6050.Ax, MPU6050.Ay, MPU6050.Az, MPU6050.Gx, MPU6050.Gy, MPU6050.Gz, MPU6050.Temperature);
-    if(adc_ready){
-       adc_ready = 0;
-      printf("%i ADC 1 %i ADC 2 %i ADC 3 %i ADC 4\r\n", adc_buf[0], adc_buf[1], adc_buf[2], adc_buf[3]); // Retour à la ligne important
+    // printf("MPU Ax %.2f Ay %.2f Az %.2f | Gx %.2f Gy %.2f Gz %.2f | Temp %.2f C\r\n",
+    //     MPU6050.Ax, MPU6050.Ay, MPU6050.Az, MPU6050.Gx, MPU6050.Gy, MPU6050.Gz, MPU6050.Temperature);
+    if (adc_ready)
+    {
+      adc_ready = 0;
+      lire_entrees(&g_entrees);
+      etat_suivant(&g_state, &g_entrees);
+      printf("%i Etat | ", g_state);
+      piloter_sorties(&g_state);
+      printf("%i ADC 1 %i ADC 2 %i ADC 3 %i ADC 4\r\n", g_entrees.adc_buf[0], g_entrees.adc_buf[1], g_entrees.adc_buf[2], g_entrees.adc_buf[3]); // Retour à la ligne important
     }
-    
+
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -176,13 +177,13 @@ void SystemClock_Config(void)
 
 /* USER CODE BEGIN 4 */
 /**
-* @brief  Retargets the C library printf function to the USART.
-*/
+ * @brief  Retargets the C library printf function to the USART.
+ */
 int __io_putchar(int ch)
 {
-/* Custom implementation of fputc here */
-HAL_UART_Transmit(&huart2, (uint8_t *)&ch, 1, 0xFFFF);
-return ch;
+  /* Custom implementation of fputc here */
+  HAL_UART_Transmit(&huart2, (uint8_t *)&ch, 1, 0xFFFF);
+  return ch;
 }
 /* USER CODE END 4 */
 

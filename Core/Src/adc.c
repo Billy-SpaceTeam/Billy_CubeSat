@@ -1,27 +1,27 @@
 /* USER CODE BEGIN Header */
 /**
-  ******************************************************************************
-  * @file    adc.c
-  * @brief   This file provides code for the configuration
-  *          of the ADC instances.
-  ******************************************************************************
-  * @attention
-  *
-  * Copyright (c) 2026 STMicroelectronics.
-  * All rights reserved.
-  *
-  * This software is licensed under terms that can be found in the LICENSE file
-  * in the root directory of this software component.
-  * If no LICENSE file comes with this software, it is provided AS-IS.
-  *
-  ******************************************************************************
-  */
+ ******************************************************************************
+ * @file    adc.c
+ * @brief   This file provides code for the configuration
+ *          of the ADC instances.
+ ******************************************************************************
+ * @attention
+ *
+ * Copyright (c) 2026 STMicroelectronics.
+ * All rights reserved.
+ *
+ * This software is licensed under terms that can be found in the LICENSE file
+ * in the root directory of this software component.
+ * If no LICENSE file comes with this software, it is provided AS-IS.
+ *
+ ******************************************************************************
+ */
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "adc.h"
 
 /* USER CODE BEGIN 0 */
-uint16_t adc_buf[NB_CANAUX];
+#include "graphe.h"
 volatile uint8_t adc_ready = 0;
 /* USER CODE END 0 */
 
@@ -174,15 +174,17 @@ ADC conversion by interruption:
 */
 void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc)
 {
-    static uint8_t idx = 0;
+  static uint8_t idx = 0;
 
-    adc_buf[idx++] = HAL_ADC_GetValue(hadc);
-
-    if (idx >= NB_CANAUX)
-    {
-        idx = 0;
-        adc_ready = 1;
-    }
+  if (!adc_ready)
+  {
+    g_entrees.adc_buf[idx++] = HAL_ADC_GetValue(hadc);
+  }
+  if (idx >= NB_CANAUX)
+  {
+    idx = 0;
+    adc_ready = 1;
+  }
 }
 /* USER CODE END 1 */
 

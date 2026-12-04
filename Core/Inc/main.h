@@ -71,10 +71,6 @@ void Error_Handler(void);
 #define USART_TX_GPIO_Port GPIOA
 #define USART_RX_Pin GPIO_PIN_3
 #define USART_RX_GPIO_Port GPIOA
-#define BP_0_Pin GPIO_PIN_0
-#define BP_0_GPIO_Port GPIOB
-#define BP_1_Pin GPIO_PIN_1
-#define BP_1_GPIO_Port GPIOB
 #define PWM_Driver_Z_Pin GPIO_PIN_10
 #define PWM_Driver_Z_GPIO_Port GPIOB
 #define PWM_Servo0_Pin GPIO_PIN_13
@@ -103,6 +99,10 @@ void Error_Handler(void);
 #define Driver_Z_CallBack_GPIO_Port GPIOC
 #define PWM_Driver_Y_Pin GPIO_PIN_3
 #define PWM_Driver_Y_GPIO_Port GPIOB
+#define BP_0_Pin GPIO_PIN_4
+#define BP_0_GPIO_Port GPIOB
+#define BP_1_Pin GPIO_PIN_5
+#define BP_1_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
 
