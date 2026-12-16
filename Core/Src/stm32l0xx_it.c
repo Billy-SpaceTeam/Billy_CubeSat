@@ -161,6 +161,7 @@ void ADC1_COMP_IRQHandler(void)
 void TIM3_IRQHandler(void)
 {
   /* USER CODE BEGIN TIM3_IRQn 0 */
+  // Activation de la conversion a chaque interruption
   HAL_ADC_Start_IT(&hadc);
   /* USER CODE END TIM3_IRQn 0 */
   HAL_TIM_IRQHandler(&htim3);

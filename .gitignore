@@ -1,5 +1,5 @@
-# Visual Studio Code
-#.vscode/
+# Ignore the entire .vscode folder
+.vscode/
 
 # CLion
 .idea/

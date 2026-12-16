@@ -171,6 +171,11 @@ ADC conversion by interruption:
   function must be implemented in user program)
 ◦ Retrieve conversion results using function HAL_ADC_GetValue()
 ◦ Stop conversion and disable the ADC peripheral using function HAL_ADC_Stop_IT()
+
+Ici on récupère les valeurs des photodiode une par une.
+On lance la conversion des 4 canaux en iterruption, a chaque fin de conversion cette fonction est appelé, et rempli le tableau jusqu'a la dernière valeur
+Ensuite elle met adc_ready a 1 pour dire que le tableau a fini de se remplir
+
 */
 void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc)
 {
